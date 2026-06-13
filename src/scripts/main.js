@@ -1,7 +1,7 @@
 'use strict';
 
 // Uncomment the next lines to use your game instance in the browser
-import Game from '../modules/Game.class';
+import Game from '../modules/Game.class.js';
 
 const game = new Game(null);
 const startButton = document.querySelector('.button.start');
@@ -42,18 +42,35 @@ function updateUi() {
   renderStatus(game.getStatus());
 }
 
+// startButton.addEventListener('click', () => {
+//   game.start();
+//   updateUi();
+//   startButton.classList.remove('start');
+//   startButton.textContent = 'Restart';
+//   startButton.classList.add('restart');
+// });
+
 startButton.addEventListener('click', () => {
-  game.start();
+  if (game.getStatus() !== 'idle') {
+    game.restart();
+  } else {
+    game.start();
+  }
+
   updateUi();
-  startButton.classList.remove('start');
+  // startButton.classList.remove('start');
   startButton.textContent = 'Restart';
-  startButton.classList.add('restart');
+  // startButton.classList.add('restart');
+
+  window.focus();
 });
 
 document.addEventListener('keydown', (e) => {
-  if (game.getStatus() !== 'playing') {
-    return;
-  }
+  // if (game.getStatus() !== 'playing') {
+  //   return;
+  // }
+
+  console.log('Натиснуто клавішу:', e.key);
 
   let moved = false;
 
