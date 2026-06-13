@@ -1,34 +1,10 @@
-'use strict';
-
-/**
- * This class represents the game.
- * Now it has a basic structure, that is needed for testing.
- * Feel free to add more props and methods if needed.
- */
 export default class Game {
-  /**
-   * Creates a new game instance.
-   *
-   *
-   *
-   * @param {number[][]} initialState
-   * The initial state of the board.
-   * @default
-   * [[0, 0, 0, 0],
-   *  [0, 0, 0, 0],
-   *  [0, 0, 0, 0],
-   *  [0, 0, 0, 0]]
-   *
-   * If passed, the board will be initialized with the provided
-   * initial state.
-   */
   constructor(initialState) {
     this.board = initialState
       ? initialState.map((row) => row.slice())
       : this.createEmptyBoard();
     this.score = 0;
     this.isStarted = false;
-    // console.log(initialState);
   }
 
   createEmptyBoard() {
@@ -163,30 +139,14 @@ export default class Game {
     return moved;
   }
 
-  /**
-   * @returns {number}
-   */
   getScore() {
     return this.score;
   }
 
-  /**
-   * @returns {number[][]}
-   */
   getState() {
     return this.board.map((row) => row.slice());
   }
 
-  /**
-   * Returns the current game status.
-   *
-   * @returns {string} One of: 'idle', 'playing', 'win', 'lose'
-   *
-   * `idle` - the game has not started yet (the initial state);
-   * `playing` - the game is in progress;
-   * `win` - the game is won;
-   * `lose` - the game is lost
-   */
   getStatus() {
     if (!this.isStarted) {
       return 'idle';
@@ -211,8 +171,8 @@ export default class Game {
         const current = board[i][j];
 
         if (
-          (j < 3 && current === board[i][j + 1]) ||
-          (i < 3 && current === board[i + 1][j])
+          (j < 3 && current === board[i][j + 1])
+          || (i < 3 && current === board[i + 1][j])
         ) {
           return 'playing';
         }
@@ -222,9 +182,6 @@ export default class Game {
     return 'lose';
   }
 
-  /**
-   * Starts the game.
-   */
   start() {
     this.board = this.createEmptyBoard();
     this.addRandomTile();
@@ -233,14 +190,9 @@ export default class Game {
     this.isStarted = true;
   }
 
-  /**
-   * Resets the game.
-   */
   restart() {
     this.start();
   }
-
-  // Add your own methods here
 
   addRandomTile() {
     const emptyCell = [];
@@ -248,7 +200,9 @@ export default class Game {
     for (let row = 0; row < 4; row++) {
       for (let col = 0; col < 4; col++) {
         if (this.board[row][col] === 0) {
-          emptyCell.push({ i: row, j: col });
+          emptyCell.push({
+            i: row, j: col,
+          });
         }
       }
     }
